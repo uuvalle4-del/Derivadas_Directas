@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¿Listo para derivar? — Uvalle Velázquez Luis Karol</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;800&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#faf7f2;
+  --white:#1a1a2e;
+  --gray:#8888aa;
+  --dim:#ece6f0;
+  --accent:#b5a0f5;
+  --pink:#f5a0c8;
+  --mint:#a8e6cf;
+  --peach:#ffd3b6;
+  --serif:'Sora',sans-serif;
+  --mono:'Plus Jakarta Sans',sans-serif;
+  --r:16px;
+  --r-sm:10px;
+  --r-lg:24px;
+}
+html{font-size:16px;}
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:var(--mono);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ───── HERO ───── */
+.hero{
+  position:relative;
+  min-height:100svh;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:24px 20px 28px;
+  overflow:hidden;
+}
+
+/* spinner */
+.spinner-wrap{
+  position:absolute;
+  top:100px;right:20px;
+  width:130px;height:130px;
+  display:flex;align-items:center;justify-content:center;
+}
+.spinner-ring{
+  position:absolute;inset:0;
+  animation:spin 14s linear infinite;
+}
+.spinner-ring text{
+  font-family:var(--mono);font-size:11px;
+  fill:#8888aa;letter-spacing:3.4px;text-transform:uppercase;
+}
+@keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+.spinner-center{
+  font-family:var(--serif);font-size:13px;font-style:normal;font-weight:600;
+  color:var(--accent);z-index:1;text-align:center;line-height:1.2;
+}
+
+/* nav */
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);
+  background:var(--dim);
+  border-radius:var(--r);
+  padding:12px 18px;
+}
+.nav-brand{color:var(--white);font-size:12px;letter-spacing:0.08em;}
+
+/* headline */
+.hero-body{flex:1;display:flex;align-items:flex-end;padding-bottom:8px;}
+.headline{
+  font-family:var(--serif);
+  font-size:clamp(48px,13vw,110px);
+  font-weight:900;line-height:0.93;letter-spacing:-0.03em;
+}
+.headline em{font-style:normal;font-weight:300;color:var(--accent);}
+
+/* bottom bar */
+.hero-bar{
+  display:flex;align-items:center;gap:10px;
+  background:var(--dim);
+  border-radius:var(--r);
+  padding:14px 16px;
+  flex-wrap:wrap;
+}
+
+.play-btn{
+  display:flex;align-items:center;gap:10px;
+  background:var(--accent);color:#1a1a2e;
+  border:none;
+  border-radius:var(--r-sm);
+  padding:12px 18px;
+  font-family:var(--mono);font-size:11px;
+  letter-spacing:0.06em;cursor:pointer;
+  transition:opacity .18s;text-transform:uppercase;white-space:nowrap;
+}
+.play-btn:hover{opacity:.85;}
+.play-icon{
+  width:24px;height:24px;
+  border:1.5px solid currentColor;
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:8px;flex-shrink:0;
+}
+
+.bar-sep{width:1px;height:40px;background:#d8d0f0;flex-shrink:0;}
+
+.bar-copy{
+  font-size:10px;color:var(--gray);
+  letter-spacing:0.03em;line-height:1.6;
+  flex:1;min-width:120px;
+}
+
+.bar-right{
+  display:flex;gap:8px;align-items:center;
+  margin-left:auto;
+}
+
+.store-btn{
+  display:flex;flex-direction:column;align-items:center;
+  background:#ece6f8;
+  border:1px solid #d8d0f0;
+  border-radius:var(--r-sm);
+  color:var(--white);
+  padding:9px 14px;
+  font-family:var(--mono);font-size:8px;
+  letter-spacing:0.08em;text-transform:uppercase;
+  cursor:pointer;transition:border-color .15s;
+  line-height:1.5;gap:1px;text-align:center;
+}
+.store-btn span{font-size:12px;font-weight:500;letter-spacing:0.02em;}
+.store-btn:hover{border-color:var(--accent);}
+
+.arr{font-size:16px;color:var(--gray);}
+
+/* ───── CALC SECTION ───── */
+.calc{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:0;
+}
+
+.calc-left{
+  border-right:1px solid var(--dim);
+  padding:48px 40px;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+
+.calc-right{
+  padding:48px 40px;
+  display:flex;flex-direction:column;
+}
+
+/* section labels */
+.slabel{
+  font-size:9px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:32px;
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  padding:0;
+  text-align:center;
+}
+.slabel::after{content:'';flex:1;height:1px;background:#d8d0f0;}
+
+/* input */
+.fn-display{flex:1;display:flex;flex-direction:column;justify-content:center;gap:20px;}
+
+.fn-label{font-family:var(--serif);font-style:normal;font-size:16px;font-weight:300;color:var(--gray);}
+
+.fn-input{
+  background:#ece6f8;
+  border:1px solid var(--dim);
+  border-radius:var(--r-sm);
+  color:var(--white);
+  font-family:var(--mono);
+  font-size:clamp(18px,3vw,28px);
+  font-weight:300;
+  padding:14px 16px;
+  outline:none;width:100%;
+  letter-spacing:0.02em;
+  transition:border-color .2s,box-shadow .2s;
+}
+.fn-input::placeholder{color:#c8c0e0;font-size:clamp(13px,2vw,18px);}
+.fn-input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(181,160,245,.12);}
+
+.submit-btn{
+  width:100%;
+  background:var(--accent);color:#1a1a2e;border:none;
+  border-radius:var(--r-sm);
+  font-family:var(--mono);font-size:12px;font-weight:500;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:16px 24px;cursor:pointer;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:opacity .15s;
+}
+.submit-btn:hover{opacity:.85;}
+.submit-btn-arr{font-size:18px;}
+
+/* output */
+.out-body{flex:1;overflow-y:auto;}
+
+.idle-state{
+  display:inline-flex;
+  align-items:center;gap:10px;
+  border:1.5px dashed var(--dim);
+  border-radius:var(--r-sm);
+  padding:12px 18px;
+}
+.idle-hint{font-size:11px;color:var(--gray);letter-spacing:0.03em;}
+
+/* pasos */
+.step{
+  display:grid;grid-template-columns:24px 1fr;gap:12px;
+  margin-bottom:16px;
+  background:#f0ecf8;border-radius:var(--r-sm);
+  padding:12px 14px;
+  opacity:0;animation:fadeup .4s cubic-bezier(.16,1,.3,1) forwards;
+}
+@keyframes fadeup{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+.step-n{font-size:9px;color:var(--gray);padding-top:2px;text-align:center;line-height:1.5;}
+.step-tag{font-size:8px;letter-spacing:0.15em;text-transform:uppercase;color:var(--accent);margin-bottom:4px;text-align:center;}
+.step-val{font-size:12px;color:var(--white);line-height:1.55;word-break:break-all;}
+
+/* resultado */
+.result-box{
+  margin-top:20px;
+  background:#f0ecf8;border-radius:var(--r);
+  border:1px solid rgba(181,160,245,.4);
+  padding:20px 22px;
+  opacity:0;animation:fadeup .5s cubic-bezier(.16,1,.3,1) .08s forwards;
+}
+.result-tag{font-size:8px;letter-spacing:0.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;text-align:center;}
+.result-val{
+  font-family:var(--mono);font-size:clamp(15px,2.5vw,24px);
+  color:var(--accent);font-weight:500;word-break:break-all;line-height:1.3;
+}
+
+/* error */
+.err-box{
+  border:1px solid #f5a0c8;border-radius:var(--r-sm);
+  padding:18px 20px;background:rgba(245,160,200,.08);
+}
+.err-title{font-size:9px;letter-spacing:0.15em;text-transform:uppercase;color:#d0508a;margin-bottom:6px;}
+.err-body{font-size:12px;color:var(--gray);line-height:1.6;}
+.err-body code{color:#1a1a2e;}
+
+/* ───── HISTORIAL ───── */
+.hist-section{
+  border-top:1px solid var(--dim);
+  padding:32px 24px;
+  margin:0 16px 16px;
+  background:#f5f1ea;
+  border-radius:var(--r-lg);
+  border:1px solid var(--dim);
+  margin-top:20px;
+}
+.hist-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:20px;
+}
+.hist-title{font-size:9px;letter-spacing:0.18em;text-transform:uppercase;color:var(--accent);}
+.hist-count{
+  font-size:9px;color:#1a1a2e;background:var(--gray);
+  border-radius:999px;padding:3px 10px;
+}
+
+.hist-row{
+  display:grid;grid-template-columns:24px 1fr 1fr;gap:16px;
+  padding:12px 14px;margin-bottom:6px;
+  background:#ece6f8;border-radius:var(--r-sm);
+  font-size:11px;animation:fadeup .3s ease both;
+}
+.hn{color:var(--gray);}
+.hf{color:var(--gray);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.hd{color:var(--accent);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right;}
+.hist-empty{font-size:11px;color:var(--dim);padding:8px 0;}
+
+/* ───── FOOTER ───── */
+footer{
+  margin:0 16px 20px;
+  background:var(--dim);
+  border-radius:var(--r);
+  padding:18px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:9px;letter-spacing:0.06em;text-transform:uppercase;color:var(--gray);
+  flex-wrap:wrap;gap:8px;
+}
+footer strong{color:#1a1a2e;}
+
+/* ───── RESPONSIVE ───── */
+@media(max-width:700px){
+  .hero{padding:16px 14px 20px;}
+
+  .spinner-wrap{width:100px;height:100px;top:80px;right:14px;}
+  .spinner-ring text{font-size:9.5px;letter-spacing:2.8px;}
+
+  .nav{padding:10px 14px;font-size:10px;}
+
+  .headline{font-size:clamp(42px,14vw,72px);}
+
+  .hero-bar{
+    flex-direction:column;align-items:stretch;gap:10px;
+    padding:14px;
+  }
+  .play-btn{justify-content:center;}
+  .bar-sep{display:none;}
+  .bar-copy{min-width:0;font-size:10px;}
+  .bar-right{margin-left:0;justify-content:center;}
+
+  .calc{grid-template-columns:1fr;}
+  .calc-left{
+    border-right:none;border-bottom:1px solid var(--dim);
+    padding:32px 16px;
+  }
+  .calc-right{padding:32px 16px;}
+
+  .fn-input{font-size:18px;padding:12px 14px;}
+  .fn-input::placeholder{font-size:13px;}
+
+  .hist-section{margin:12px 12px;padding:20px 16px;}
+  .hist-row{grid-template-columns:20px 1fr;gap:10px;}
+  .hd{display:none;}
+
+  footer{margin:0 12px 16px;padding:14px 16px;}
+  footer span{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+  <nav class="nav">
+    
+    <span>Uvalle Velázquez Luis Karol</span>
+  </nav>
+
+  <!-- spinner giratorio -->
+  <div class="spinner-wrap">
+    <svg class="spinner-ring" viewBox="0 0 160 160">
+      <defs>
+        <path id="circle" d="M 80,80 m -60,0 a 60,60 0 1,1 120,0 a 60,60 0 1,1 -120,0"/>
+      </defs>
+      <text>
+        <textPath href="#circle">DERIVADA · F′(X) · CÁLCULO · REGLA · </textPath>
+      </text>
+    </svg>
+    <div class="spinner-center">d/dx</div>
+  </div>
+
+  <div class="hero-body">
+    <h1 class="headline">
+      ¿Listo para<br><em>derivar?</em>
+    </h1>
+  </div>
+
+  <div class="hero-bar">
+    <button class="play-btn" onclick="document.getElementById('fn-input').focus();document.getElementById('calc').scrollIntoView({behavior:'smooth'})">
+      <span class="play-icon">▶</span>
+      Comenzar ahora
+    </button>
+    <div class="bar-sep"></div>
+    <div class="bar-copy">
+      Calcula derivadas simbólicas con cada paso explicado. Regla de la cadena, producto, cociente.
+    </div>
+    <div class="bar-right">
+      <button class="store-btn">
+        Cálculo<br><span>Diferencial</span>
+      </button>
+      <span class="arr">→</span>
+      <button class="store-btn">
+        Paso<br><span>a Paso</span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CALCULADORA ═══ -->
+<section class="calc" id="calc">
+
+  <div class="calc-left">
+    <div class="slabel">Entrada</div>
+
+    <div class="fn-display">
+      <div class="fn-label">f (x) =</div>
+      <input class="fn-input" id="fn-input"
+        placeholder="x^3 + sin(x) − 2*x"
+        autocomplete="off" spellcheck="false">
+
+      <div class="submit-row">
+        <button class="submit-btn" onclick="resolver()">
+          <span>Calcular f ′(x)</span>
+          <span class="submit-btn-arr">→</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="calc-right">
+    <div class="slabel">Procedimiento</div>
+    <div class="out-body" id="output">
+      <div class="idle-state">
+        <div class="idle-hint">Ingresa una función para ver el procedimiento</div>
+      </div>
+    </div>
+  </div>
+
+</section>
+
+<!-- ═══ HISTORIAL ═══ -->
+<div class="hist-section">
+  <div class="hist-header">
+    <span class="hist-title">Historial</span>
+    <span class="hist-count" id="hist-count">0 cálculos</span>
+  </div>
+  <div id="historial">
+    <div class="hist-empty">Sin cálculos aún.</div>
+  </div>
+</div>
+
+<footer>
+  <span>∂ Calculadora · mathjs 12.4 · simbólico</span>
+  <strong>Uvalle Velázquez Luis Karol</strong>
+</footer>
+
+<script>
+class Calculadora {
+  constructor() {
+    this.registros = new Map();
+    this.contador = 0;
+    this.inputEl = document.getElementById('fn-input');
+    this.outputEl = document.getElementById('output');
+    this.inputEl.addEventListener('keydown', e => {
+      if (e.key === 'Enter') this.calcular();
+    });
+  }
+
+  cargarFuncion(expresion) {
+    this.inputEl.value = expresion;
+    this.inputEl.focus();
+    document.getElementById('calc').scrollIntoView({ behavior: 'smooth' });
+  }
+
+  construirTarjeta(numero, etiqueta, contenido, retardo) {
+    const num = String(numero).padStart(2, '0');
+    return `<div class="step" style="animation-delay:${retardo}s">
+      <div class="step-n">${num}</div>
+      <div>
+        <div class="step-tag">${etiqueta}</div>
+        <div class="step-val">${contenido}</div>
+      </div>
+    </div>`;
+  }
+
+  derivarNodo(nodo) {
+    return math.derivative(nodo, 'x').toString();
+  }
+
+  procesarOperador(nodo, coleccion) {
+    const izq = nodo.args[0];
+    const der = nodo.args[1];
+    const sIzq = izq.toString();
+    const sDer = der?.toString();
+
+    if (nodo.op === '+' || nodo.op === '-') {
+      if (sDer) {
+        const dIzq = this.derivarNodo(izq);
+        const dDer = this.derivarNodo(der);
+        coleccion.push({
+          titulo: 'Linealidad',
+          detalle: `d/dx[${sIzq} ${nodo.op} ${sDer}] = ${dIzq} ${nodo.op} ${dDer}`
+        });
+      }
+      nodo.args.forEach(hijo => this.analizarArbol(hijo, coleccion));
+
+    } else if (nodo.op === '*') {
+      const dIzq = this.derivarNodo(izq);
+      const dDer = this.derivarNodo(der);
+      coleccion.push({
+        titulo: 'Regla del producto',
+        detalle: `(${dIzq})·(${sDer}) + (${sIzq})·(${dDer})`
+      });
+      nodo.args.forEach(hijo => this.analizarArbol(hijo, coleccion));
+
+    } else if (nodo.op === '/') {
+      const dIzq = this.derivarNodo(izq);
+      const dDer = this.derivarNodo(der);
+      coleccion.push({
+        titulo: 'Regla del cociente',
+        detalle: `[(${dIzq})·(${sDer}) − (${sIzq})·(${dDer})] / (${sDer})²`
+      });
+      nodo.args.forEach(hijo => this.analizarArbol(hijo, coleccion));
+
+    } else if (nodo.op === '^') {
+      const exponente = der.toString();
+      const resultado = this.derivarNodo(nodo);
+      if (/x/.test(sIzq)) {
+        coleccion.push({
+          titulo: 'Regla de la potencia',
+          detalle: `d/dx[${sIzq}^${exponente}] = ${resultado}`
+        });
+      }
+    }
+  }
+
+  procesarFuncion(nodo, coleccion) {
+    const argumento = nodo.args[0].toString();
+    const dArgumento = this.derivarNodo(nodo.args[0]);
+    const resultadoFinal = this.derivarNodo(nodo);
+    const notaCadena = dArgumento !== '1' ? ` · (${dArgumento})  ← cadena` : '';
+
+    const tablaDerivadasConocidas = {
+      sin:  { nombre: 'sin(x)',  formula: `cos(${argumento})${notaCadena} = ${resultadoFinal}` },
+      cos:  { nombre: 'cos(x)',  formula: `−sin(${argumento})${notaCadena} = ${resultadoFinal}` },
+      tan:  { nombre: 'tan(x)',  formula: `sec²(${argumento})${notaCadena} = ${resultadoFinal}` },
+      log:  { nombre: 'ln(x)',   formula: `1/(${argumento})${notaCadena} = ${resultadoFinal}` },
+      ln:   { nombre: 'ln(x)',   formula: `1/(${argumento})${notaCadena} = ${resultadoFinal}` },
+      exp:  { nombre: 'eˣ',      formula: `e^(${argumento})${notaCadena} = ${resultadoFinal}` },
+      sqrt: { nombre: '√x',      formula: `1/(2√(${argumento}))${notaCadena} = ${resultadoFinal}` },
+      asin: { nombre: 'arcsin',  formula: `1/√(1−(${argumento})²)${notaCadena} = ${resultadoFinal}` },
+      acos: { nombre: 'arccos',  formula: `−1/√(1−(${argumento})²)${notaCadena} = ${resultadoFinal}` },
+      atan: { nombre: 'arctan',  formula: `1/(1+(${argumento})²)${notaCadena} = ${resultadoFinal}` },
+    };
+
+    const entrada = tablaDerivadasConocidas[nodo.name];
+    if (entrada) {
+      coleccion.push({ titulo: entrada.nombre, detalle: entrada.formula });
+    }
+
+    if (nodo.args[0].type !== 'SymbolNode') {
+      this.analizarArbol(nodo.args[0], coleccion);
+    }
+  }
+
+  analizarArbol(nodo, coleccion) {
+    if (!nodo) return;
+
+    switch (nodo.type) {
+      case 'OperatorNode':
+        this.procesarOperador(nodo, coleccion);
+        break;
+      case 'FunctionNode':
+        this.procesarFuncion(nodo, coleccion);
+        break;
+      case 'ConstantNode':
+        coleccion.push({ titulo: 'Constante', detalle: `d/dx[${nodo.value}] = 0` });
+        break;
+      case 'SymbolNode':
+        break;
+      default:
+        if (nodo.args) nodo.args.forEach(h => this.analizarArbol(h, coleccion));
+    }
+  }
+
+  obtenerPasos(arbol) {
+    const coleccion = [];
+    this.analizarArbol(arbol, coleccion);
+    const vistos = new Set();
+    return coleccion.filter(({ titulo, detalle }) => {
+      const clave = titulo + detalle;
+      if (vistos.has(clave)) return false;
+      vistos.add(clave);
+      return true;
+    });
+  }
+
+  refrescarHistorial() {
+    const contenedor = document.getElementById('historial');
+    const badge = document.getElementById('hist-count');
+    const total = this.registros.size;
+    badge.textContent = `${total} cálculo${total !== 1 ? 's' : ''}`;
+
+    if (total === 0) {
+      contenedor.innerHTML = '<div class="hist-empty">Sin cálculos aún.</div>';
+      return;
+    }
+
+    const entradas = [...this.registros.values()].slice(0, 10);
+    contenedor.innerHTML = entradas.map((reg, i) => `
+      <div class="hist-row" style="animation-delay:${i * 0.04}s">
+        <span class="hn">${String(i + 1).padStart(2, '0')}</span>
+        <span class="hf">${reg.expresion}</span>
+        <span class="hd">${reg.derivada}</span>
+      </div>`).join('');
+  }
+
+  calcular() {
+    const expresion = this.inputEl.value.trim();
+
+    if (!expresion) {
+      this.outputEl.innerHTML = `<div class="err-box">
+        <div class="err-title">Campo vacío</div>
+        <div class="err-body">Escribe una función, ej: <code>x^2 + 3*x</code></div>
+      </div>`;
+      return;
+    }
+
+    try {
+      const arbol = math.parse(expresion);
+      const derivada = math.derivative(arbol, 'x').toString();
+      const pasos = this.obtenerPasos(arbol);
+
+      let html = this.construirTarjeta(1, 'Entrada', `f(x) = ${expresion}`, 0);
+
+      if (pasos.length > 0) {
+        pasos.forEach(({ titulo, detalle }, i) => {
+          html += this.construirTarjeta(i + 2, titulo, detalle, (i + 1) * 0.07);
+        });
+        const ultimo = pasos.length + 2;
+        html += this.construirTarjeta(ultimo, 'Simplificado', `f′(x) = ${derivada}`, (ultimo - 1) * 0.07);
+      } else {
+        html += this.construirTarjeta(2, 'Derivada directa', `f′(x) = ${derivada}`, 0.07);
+      }
+
+      html += `<div class="result-box">
+        <div class="result-tag">Resultado</div>
+        <div class="result-val">f ′(x) = ${derivada}</div>
+      </div>`;
+
+      this.outputEl.innerHTML = html;
+
+      this.contador++;
+      this.registros = new Map([[this.contador, { expresion, derivada }], ...this.registros]);
+      this.refrescarHistorial();
+
+    } catch {
+      this.outputEl.innerHTML = `<div class="err-box">
+        <div class="err-title">Expresión inválida</div>
+        <div class="err-body">Usa <code>*</code> para multiplicar y <code>^</code> para potencias.<br>
+        Ej: <code>x^2</code> · <code>sin(x)</code> · <code>log(x)</code></div>
+      </div>`;
+    }
+  }
+}
+
+const app = new Calculadora();
+function usar(v) { app.cargarFuncion(v); }
+function resolver() { app.calcular(); }
+</script>
+</body>
+</html>
